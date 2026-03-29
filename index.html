@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>愛蓮娜輕食早午餐 | 晨光中的自然饗宴</title>
+    
+    <!-- 引入 Google Fonts: Noto Serif TC (標題) & Noto Sans TC (內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-beige': '#FAF7F2',    /* 背景主色 */
+                        'brand-green': '#606C38',    /* 品牌森林綠 */
+                        'brand-olive': '#283618',    /* 深綠文字 */
+                        'brand-accent': '#BC6C25',   /* 轉換率輔助色 */
+                        'brand-warm': '#DDA15E',     /* 暖沙色 */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '1.5rem',
+                        '2xl': '2rem',
+                    },
+                    animation: {
+                        'slow-zoom': 'slow-zoom 20s linear infinite',
+                    },
+                    keyframes: {
+                        'slow-zoom': {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAF7F2;
+            color: #283618;
+        }
+        /* 輪播切換動畫 */
+        .slide {
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        /* 文字陰影增強可讀性 */
+        .text-shadow-lg {
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        /* 導覽列模糊效果 */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 transition-all duration-500 px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-serif font-black tracking-tighter transition-colors duration-300" id="nav-logo">愛蓮娜 ELENA</span>
+            </div>
+            
+            <!-- 桌面選單 -->
+            <div class="hidden md:flex space-x-8 font-medium transition-colors duration-300" id="nav-links">
+                <a href="#story" class="hover:text-brand-accent transition-colors">品牌故事</a>
+                <a href="#menu" class="hover:text-brand-accent transition-colors">精選餐點</a>
+                <a href="#reviews" class="hover:text-brand-accent transition-colors">顧客好評</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">門市資訊</a>
+            </div>
+
+            <a href="#reservation" class="bg-brand-green text-white px-6 py-2 rounded-full font-medium hover:bg-brand-olive transition-all transform hover:scale-105 shadow-lg">
+                立即訂位
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (全屏輪播) -->
+    <section class="relative h-screen w-full overflow-hidden bg-black">
+        <!-- 輪播容器 -->
+        <div id="hero-slider" class="absolute inset-0 z-0">
+            <!-- Slide 1: 真人女士優雅用餐 -->
+            <div class="slide active absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div> <!-- 氛圍遮罩 -->
+                <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&q=80&w=1920" 
+                     class="w-full h-full object-cover animate-slow-zoom" alt="優雅女性用餐">
+            </div>
+            <!-- Slide 2: 餐桌輕食細節 -->
+            <div class="slide absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=1920" 
+                     class="w-full h-full object-cover animate-slow-zoom" alt="精緻輕食餐點">
+            </div>
+            <!-- Slide 3: 家人與咖啡 -->
+            <div class="slide absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1920" 
+                     class="w-full h-full object-cover animate-slow-zoom" alt="家人共享咖啡">
+            </div>
+        </div>
+
+        <!-- 內容疊加層 -->
+        <div class="relative z-20 h-full flex items-center justify-center text-center px-6">
+            <div class="max-w-4xl">
+                <span class="inline-block px-4 py-1 mb-6 border border-white/40 rounded-full text-white text-sm font-medium tracking-widest uppercase backdrop-blur-sm">
+                    Natural & Pure Energy
+                </span>
+                <h1 class="text-5xl md:text-8xl font-serif font-black leading-tight mb-8 text-white text-shadow-lg">
+                    晨光中的自然韻律<br>
+                    <span class="text-brand-warm italic font-normal text-4xl md:text-6xl drop-shadow-md">喚醒生活的純淨饗宴</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed text-shadow-lg">
+                    嚴選在地有機食材，手工慢焙全麥吐司。我們不只是做一份早餐，而是為您的忙碌生活注入一份溫暖的綠意。
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 justify-center">
+                    <a href="#reservation" class="bg-brand-accent text-white px-12 py-5 rounded-full text-xl font-bold hover:shadow-[0_0_30px_rgba(188,108,37,0.5)] hover:-translate-y-1 transition-all">
+                        立即開始預約
+                    </a>
+                    <a href="#menu" class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-white hover:text-brand-green transition-all">
+                        探索完整菜單
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 輪播指示器 -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex space-x-3">
+            <button onclick="goToSlide(0)" class="dot w-12 h-1 bg-white/30 rounded-full transition-all duration-300"></button>
+            <button onclick="goToSlide(1)" class="dot w-12 h-1 bg-white/30 rounded-full transition-all duration-300"></button>
+            <button onclick="goToSlide(2)" class="dot w-12 h-1 bg-white/30 rounded-full transition-all duration-300"></button>
+        </div>
+
+        <!-- 滾動引導 -->
+        <div class="absolute bottom-10 right-10 z-30 hidden md:block">
+            <div class="flex flex-col items-center space-y-4">
+                <span class="text-white/40 text-[10px] uppercase tracking-[0.3em] rotate-90 origin-right translate-y-12">Scroll Down</span>
+                <div class="w-px h-24 bg-gradient-to-b from-white/60 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌使命故事 -->
+    <section id="story" class="py-32 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-20">
+                <div class="flex-1 space-y-8 relative z-10">
+                    <div class="inline-block w-12 h-1 bg-brand-accent mb-4"></div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-green leading-tight">讓每一口餐點，<br>都成為對大自然的深切感謝</h2>
+                    <p class="text-brand-olive/70 text-xl leading-relaxed">
+                        在「愛蓮娜」，我們相信食物的原始力量。創辦人 Elena 深知只有被陽光與純淨水源呵護的作物，才能帶給人真正的能量。我們與在地農場直接契作，確保每一份餐點都擁有最純粹的「旬之味」。
+                    </p>
+                    <div class="grid grid-cols-2 gap-10 py-6 border-t border-brand-beige">
+                        <div>
+                            <h4 class="font-black text-4xl text-brand-accent mb-2">08:00</h4>
+                            <p class="text-sm text-brand-olive/50 font-bold uppercase tracking-widest">每日新鮮出爐</p>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-4xl text-brand-accent mb-2">100%</h4>
+                            <p class="text-sm text-brand-olive/50 font-bold uppercase tracking-widest">天然無添加</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&q=80&w=800" class="w-full" alt="我們的理念">
+                    </div>
+                    <!-- 裝飾背景 -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-brand-beige rounded-full -z-0"></div>
+                    <div class="absolute -bottom-6 -left-6 bg-brand-green p-8 rounded-2xl shadow-xl z-20 text-white">
+                        <p class="text-3xl font-serif italic">"Quality is not an act, it is a habit."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選餐點展示卡片 -->
+    <section id="menu" class="py-32 bg-brand-beige">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="mb-20">
+                <h2 class="text-4xl md:text-5xl font-serif font-black mb-6">晨間的質感提案</h2>
+                <p class="text-brand-olive/60 max-w-xl mx-auto">我們挑選了最具代表性的三款餐點，從健康、能量到純粹，滿足您不同的晨間心情。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- 卡片 1 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Avocado Toast">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-brand-accent font-bold text-sm">$320</div>
+                    </div>
+                    <div class="p-10 text-left">
+                        <span class="text-xs font-bold text-brand-accent tracking-[0.2em] uppercase mb-3 block">Signature</span>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-green transition-colors">森林系酪梨水波蛋</h3>
+                        <p class="text-brand-olive/60 text-sm mb-8 leading-loose">嚴選成熟度完美的墨西哥酪梨，搭配初榨橄欖油與現烤酸種麵包，口口濃郁。</p>
+                        <button class="w-full py-4 border-2 border-brand-green text-brand-green rounded-xl font-black hover:bg-brand-green hover:text-white transition-all">
+                            立即預訂
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Seasonal Salad">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-brand-accent font-bold text-sm">$280</div>
+                    </div>
+                    <div class="p-10 text-left">
+                        <span class="text-xs font-bold text-brand-accent tracking-[0.2em] uppercase mb-3 block">Plant Based</span>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-green transition-colors">暖陽季節烤蔬菜盆</h3>
+                        <p class="text-brand-olive/60 text-sm mb-8 leading-loose">低溫慢烤當季時蔬，保留天然水分與甜味，淋上自家製檸檬油醋，清爽無負擔。</p>
+                        <button class="w-full py-4 border-2 border-brand-green text-brand-green rounded-xl font-black hover:bg-brand-green hover:text-white transition-all">
+                            立即預訂
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Açaí Bowl">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full text-brand-accent font-bold text-sm">$260</div>
+                    </div>
+                    <div class="p-10 text-left">
+                        <span class="text-xs font-bold text-brand-accent tracking-[0.2em] uppercase mb-3 block">Energy Boost</span>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-green transition-colors">鮮果優格能量碗</h3>
+                        <p class="text-brand-olive/60 text-sm mb-8 leading-loose">使用希臘式優格，鋪上滿滿手工炒製穀物與抗氧化超級果實，啟動活力一天。</p>
+                        <button class="w-full py-4 border-2 border-brand-green text-brand-green rounded-xl font-black hover:bg-brand-green hover:text-white transition-all">
+                            立即預訂
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用戶信任感區塊 -->
+    <section id="reviews" class="py-32 bg-brand-olive text-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-20 items-center">
+                <div class="md:w-1/3">
+                    <h2 class="text-4xl font-serif font-black mb-6">他們在愛蓮娜<br>尋獲了寧靜。</h2>
+                    <p class="text-brand-beige/50 text-lg mb-10">Google 商家 4.9 顆星好評，台北質感生活圈的一致推薦。</p>
+                    <div class="flex space-x-2 text-brand-warm">
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                    </div>
+                </div>
+                <div class="md:w-2/3 grid md:grid-cols-2 gap-8">
+                    <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10">
+                        <p class="italic text-lg mb-8 leading-relaxed">"這不只是早餐，而是一場感官的療癒。環境設計極具品味，酪梨吐司是我吃過最棒的版本。"</p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover" alt="User">
+                            <div>
+                                <p class="font-bold">Sophia H.</p>
+                                <p class="text-xs text-white/40">瑜珈教練</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 mt-8">
+                        <p class="italic text-lg mb-8 leading-relaxed">"身為設計師，我非常在意用餐氛圍。這裡的自然採光與咖啡香氣，是我週末必訪的充電站。"</p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" class="w-12 h-12 rounded-full object-cover" alt="User">
+                            <div>
+                                <p class="font-bold">Mark T.</p>
+                                <p class="text-xs text-white/40">UI/UX 設計師</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約區塊 -->
+    <section id="reservation" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-brand-beige rounded-[3rem] p-12 md:p-20 shadow-sm border border-brand-warm/10 text-center">
+                <h2 class="text-4xl md:text-5xl font-serif font-black mb-6">為明天的美好預留位置</h2>
+                <p class="text-brand-olive/60 mb-12">填寫下方表單，我們將為您保留最溫暖的角落。</p>
+                
+                <form class="grid md:grid-cols-2 gap-6 text-left">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-brand-green">預約姓名</label>
+                        <input type="text" placeholder="您的姓名" class="w-full bg-white px-6 py-4 rounded-xl border border-brand-warm/20 focus:outline-none focus:ring-2 focus:ring-brand-accent/20 transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-brand-green">聯繫電話</label>
+                        <input type="tel" placeholder="09XX-XXX-XXX" class="w-full bg-white px-6 py-4 rounded-xl border border-brand-warm/20 focus:outline-none focus:ring-2 focus:ring-brand-accent/20 transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-brand-green">預約日期</label>
+                        <input type="date" class="w-full bg-white px-6 py-4 rounded-xl border border-brand-warm/20 focus:outline-none focus:ring-2 focus:ring-brand-accent/20 transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black uppercase tracking-widest text-brand-green">用餐人數</label>
+                        <select class="w-full bg-white px-6 py-4 rounded-xl border border-brand-warm/20 focus:outline-none focus:ring-2 focus:ring-brand-accent/20 transition-all appearance-none">
+                            <option>1-2 位</option>
+                            <option>3-4 位</option>
+                            <option>5 位以上（需致電確認）</option>
+                        </select>
+                    </div>
+                    <button class="md:col-span-2 bg-brand-green text-white py-5 rounded-xl text-xl font-bold shadow-xl hover:bg-brand-olive transition-all transform hover:scale-[1.02] mt-4">
+                        確認送出預訂
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white pt-32 pb-12 border-t border-brand-beige">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-20 mb-24">
+            <div class="md:col-span-2">
+                <span class="text-4xl font-serif font-black text-brand-green mb-8 block">愛蓮娜 ELENA</span>
+                <p class="text-brand-olive/50 max-w-sm mb-10 leading-loose">
+                    我們在城市喧囂的一隅，靜候每一顆渴望自然與寧靜的心。歡迎隨時來訪，感受日光與食糧的美好連結。
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="w-12 h-12 rounded-full border border-brand-green flex items-center justify-center text-brand-green hover:bg-brand-green hover:text-white transition-all shadow-sm">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 rounded-full border border-brand-green flex items-center justify-center text-brand-green hover:bg-brand-green hover:text-white transition-all shadow-sm">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-black text-brand-green mb-8 tracking-widest uppercase text-xs">門市資訊</h4>
+                <ul class="space-y-6 text-sm text-brand-olive/70 font-medium">
+                    <li class="flex items-start space-x-4">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent"></i>
+                        <span>台北市大安區日光大道 122 號</span>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <i data-lucide="phone" class="w-5 h-5 text-brand-accent"></i>
+                        <span>02-2345-6789</span>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <i data-lucide="clock" class="w-5 h-5 text-brand-accent"></i>
+                        <span>週一至週日 08:00 - 17:00</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rounded-3xl overflow-hidden h-64 bg-brand-beige relative shadow-inner group">
+                <div class="absolute inset-0 bg-brand-green/10 z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=400" alt="Map mockup" class="w-full h-full object-cover grayscale opacity-30">
+                <div class="absolute inset-0 flex flex-col items-center justify-center z-20">
+                    <i data-lucide="map" class="text-brand-green w-8 h-8 mb-2"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-brand-green">點擊查看地圖</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-12 border-t border-brand-beige flex flex-col md:flex-row justify-between items-center text-xs text-brand-olive/30 font-black tracking-widest uppercase">
+            <p>&copy; 2024 ELENA LIGHT BRUNCH. All Rights Reserved.</p>
+            <div class="flex space-x-8 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brand-accent transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-brand-accent transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 圖標
+        lucide.createIcons();
+
+        // 輪播邏輯
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const slideCount = slides.length;
+
+        function updateDots() {
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.classList.add('bg-brand-accent', 'w-16');
+                    dot.classList.remove('bg-white/30', 'w-12');
+                } else {
+                    dot.classList.remove('bg-brand-accent', 'w-16');
+                    dot.classList.add('bg-white/30', 'w-12');
+                }
+            });
+        }
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlide = index;
+            updateDots();
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slideCount;
+            showSlide(next);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            // 重置自動輪播計時器（如果需要更進階的話）
+        }
+
+        // 每 6 秒自動切換一次
+        setInterval(nextSlide, 6000);
+        updateDots();
+
+        // 滾動導覽列效果
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo');
+        const navLinks = document.getElementById('nav-links');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled', 'py-3');
+                navbar.classList.remove('py-4');
+                navLogo.classList.add('text-brand-green');
+                navLogo.classList.remove('text-white');
+                navLinks.classList.add('text-brand-olive');
+                navLinks.classList.remove('text-white');
+            } else {
+                navbar.classList.remove('nav-scrolled', 'py-3');
+                navbar.classList.add('py-4');
+                navLogo.classList.remove('text-brand-green');
+                navLogo.classList.add('text-white');
+                navLinks.classList.remove('text-brand-olive');
+                navLinks.classList.add('text-white');
+            }
+        });
+
+        // 初始狀態導覽列為白色文字（因為 Hero 是黑底照片）
+        navLogo.classList.add('text-white');
+        navLinks.classList.add('text-white');
+    </script>
+</body>
+</html>
